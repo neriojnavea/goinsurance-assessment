@@ -1,0 +1,57 @@
+<%= turbo_frame_tag "premium-results" do %>
+  <%= form_with url: recalculate_quote_path(@quote.uuid), method: :patch, data: { controller: "premium", premium_uuid_value: @quote.uuid, turbo_frame: "premium-results" } do |f| %>
+    <div class="bg-white rounded-lg shadow p-6 mb-8">
+      <h2 class="text-xl font-semibold text-gray-900 mb-4">Adjust Your Coverage</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div>
+          <%= f.label :excess, "Excess Amount", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= f.select :excess, 
+                       options_for_select(
+                         Pricing::ExcessMultiplier.order(:amount).pluck(:amount).map { |amt| ["$#{amt}", amt] },
+                         @excess || 200
+                       ),
+                       {},
+                       class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500",
+                       data: { action: "change->premium#update" } %>
+        </div>
+
+        <div class="flex items-end">
+          <label class="flex items-center">
+            <%= f.check_box :cruise_selected, 
+                           { checked: @cruise_selected || @quote.cruise_selected, 
+                             class: "rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-500 focus:ring-blue-500",
+                             data: { action: "change->premium#update" } } %>
+            <span class="ml-2 text-sm text-gray-700">Cruise Coverage</span>
+          </label>
+        </div>
+
+        <% if @quote.snow_coverages.any? %>
+          <div class="flex items-end">
+            <span class="text-sm text-gray-700">
+              Snow/Ski Coverage: <%= @quote.snow_coverages.sum(&:days) %> days
+            </span>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="mt-4 hidden" data-premium-target="loading">
+        <div class="flex items-center text-sm text-gray-500">
+          <svg class="animate-spin h-4 w-4 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
+          Recalculating premiums...
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+  <h2 class="text-2xl font-bold text-gray-900 mb-6">Choose Your Coverage Level</h2>
+  <%= render PremiumResultsComponent.new(
+    quote: @quote,
+    basic_premium: @basic_premium,
+    plus_premium: @plus_premium,
+    elite_premium: @elite_premium,
+    excess: @excess
+  ) %>
+<% end %>

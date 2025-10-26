@@ -1,0 +1,23 @@
+<div class="text-sm space-y-2">
+  <div class="font-semibold <%= parent_text_color %>">Per Traveler:</div>
+  <% @breakdown[:per_traveler].each do |traveler| %>
+    <div class="<%= parent_text_color %> opacity-90">
+      <%= traveler[:name] %> (Age: <%= traveler[:age] %>)
+      <div class="font-medium">
+        <%= Money.new((traveler[:cost] * 100).to_i, "AUD").format %>
+      </div>
+    </div>
+  <% end %>
+  
+  <% if @breakdown[:cruise_cost] > 0 %>
+    <div class="<%= parent_text_color %> opacity-90 pt-2 border-t <%= border_color %>">
+      Cruise Add-on: <%= Money.new((@breakdown[:cruise_cost] * 100).to_i, "AUD").format %>
+    </div>
+  <% end %>
+  
+  <% if @breakdown[:snow_cost] > 0 %>
+    <div class="<%= parent_text_color %> opacity-90 <%= 'pt-2 border-t ' + border_color unless @breakdown[:cruise_cost] > 0 %>">
+      Snow/Ski Add-on: <%= Money.new((@breakdown[:snow_cost] * 100).to_i, "AUD").format %>
+    </div>
+  <% end %>
+</div>

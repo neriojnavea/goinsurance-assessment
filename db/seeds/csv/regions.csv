@@ -1,0 +1,5 @@
+zone_number;destination_multiplier;cruise_amount;snow_per_day_amount
+1;1,0000;25,00;15,00
+2;1,2000;30,00;20,00
+3;1,5000;40,00;25,00
+4;2,0000;50,00;30,00

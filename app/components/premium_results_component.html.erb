@@ -1,0 +1,41 @@
+<div id="premium-results" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+  <!-- Basic Tier Card -->
+  <div class="bg-white rounded-lg shadow p-6">
+    <h3 class="text-xl font-semibold text-gray-900 mb-4">Basic</h3>
+    <div class="mb-4">
+      <div class="text-3xl font-bold text-gray-900 premium-amount">
+        <%= @basic_premium.to_money.format %>
+      </div>
+      <div class="text-sm text-gray-600 mt-1">
+        Excess: $<%= @excess %>
+      </div>
+    </div>
+    <%= render PremiumBreakdownComponent.new(premium: @basic_premium) %>
+  </div>
+
+  <div class="bg-white rounded-lg shadow-md p-6">
+    <h3 class="text-xl font-semibold text-gray-900 mb-4">Plus</h3>
+    <div class="mb-4">
+      <div class="text-3xl font-bold text-gray-900 premium-amount">
+        <%= @plus_premium.to_money.format %>
+      </div>
+      <div class="text-sm text-gray-600 mt-1">
+        Excess: $<%= @excess %>
+      </div>
+    </div>
+    <%= render PremiumBreakdownComponent.new(premium: @plus_premium) %>
+  </div>
+
+  <div class="bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg shadow-lg p-6 text-white">
+    <h3 class="text-xl font-semibold mb-4">Elite</h3>
+    <div class="mb-4">
+      <div class="text-3xl font-bold premium-amount">
+        <%= @elite_premium.to_money.format %>
+      </div>
+      <div class="text-sm opacity-90 mt-1">
+        Excess: $<%= @excess %>
+      </div>
+    </div>
+    <%= render PremiumBreakdownComponent.new(premium: @elite_premium) %>
+  </div>
+</div>

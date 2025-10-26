@@ -1,0 +1,233 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Get Your Travel Insurance Quote</h1>
+  
+  <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+    
+    <div class="lg:col-span-3" 
+         role="form" 
+         aria-label="Quote request form"
+         data-controller="quote-preview"
+         data-quote-preview-url-value="<%= preview_quotes_path %>">
+      <%= form_with model: @quote, url: quotes_path, local: true, class: "space-y-8", data: { quote_preview_target: "form" } do |f| %>
+    
+    <% if @quote.errors.any? %>
+      <div class="rounded-md bg-red-50 p-4 mb-6">
+        <div class="flex">
+          <div class="flex-shrink-0">
+            <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <div class="ml-3">
+            <h3 class="text-sm font-medium text-red-800">
+              Please correct the following errors:
+            </h3>
+            <div class="mt-2 text-sm text-red-700">
+              <ul class="list-disc pl-5 space-y-1">
+                <% @quote.errors.full_messages.each do |message| %>
+                  <li><%= message %></li>
+                <% end %>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <div class="space-y-6">
+        
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-3">Trip Type</label>
+          <div class="space-y-3">
+            <div class="flex items-center">
+              <%= f.radio_button :trip_type, "single_return", class: "h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300", checked: true %>
+              <%= f.label :trip_type_single_return, "Single Return", class: "ml-3 block text-sm font-medium text-gray-700" %>
+            </div>
+            <div class="flex items-center">
+              <%= f.radio_button :trip_type, "single_one_way", class: "h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300" %>
+              <%= f.label :trip_type_single_one_way, "Single One-Way", class: "ml-3 block text-sm font-medium text-gray-700" %>
+            </div>
+            <div class="flex items-center">
+              <%= f.radio_button :trip_type, "annual_multi_trip", class: "h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300" %>
+              <%= f.label :trip_type_annual_multi_trip, "Annual Multi-Trip", class: "ml-3 block text-sm font-medium text-gray-700" %>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :start_date, "Trip Start Date", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= f.date_field :start_date, required: true, min: Date.today, class: "block w-full rounded-md #{@quote.errors[:start_date].any? ? 'border-red-500' : 'border-gray-300'} shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm h-11" %>
+          <%= render ValidationErrorsComponent.new(errors: @quote.errors[:start_date]) if @quote.errors[:start_date].any? %>
+          <p class="mt-1 text-sm text-gray-500">When does your trip begin?</p>
+        </div>
+
+        <div data-trip-type-target="endDate">
+          <%= f.label :end_date, "Trip End Date", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= f.date_field :end_date, class: "block w-full rounded-md #{@quote.errors[:end_date].any? ? 'border-red-500' : 'border-gray-300'} shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm h-11" %>
+          <%= render ValidationErrorsComponent.new(errors: @quote.errors[:end_date]) if @quote.errors[:end_date].any? %>
+          <p class="mt-1 text-sm text-gray-500">When does your trip end?</p>
+        </div>
+
+        <div class="hidden" data-trip-type-target="maxTripLength">
+          <%= f.label :max_trip_length_id, "Maximum Trip Length", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= f.collection_select :max_trip_length_id, @max_trip_lengths, :id, :days, 
+              { prompt: "Select maximum trip length" }, 
+              { class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm h-11" } %>
+          <p class="mt-1 text-sm text-gray-500">Maximum length of any single trip during the year</p>
+        </div>
+
+      </div>
+
+      <div class="space-y-6">
+        
+        <div>
+          <%= f.label :destination_ids, "Destinations", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= f.collection_select :destination_ids, @destinations, :id, 
+              ->(d) { "#{d.name}" },
+              {}, 
+              { multiple: true, data: { controller: "tom-select" }, class: "block w-full" } %>
+          <p class="mt-1 text-sm text-gray-500">Search and select one or more destinations</p>
+          <%= render ValidationErrorsComponent.new(errors: @quote.errors[:base].select { |e| e.include?('destination') }) if @quote.errors[:base].any? %>
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="border-t border-gray-200 pt-6">
+      <h2 class="text-lg font-medium text-gray-900 mb-4">Coverage Options</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <div>
+          <%= f.label :excess, "Excess Amount", class: "block text-sm font-medium text-gray-700 mb-2" %>
+          <%= f.select :excess, 
+                       options_for_select(
+                         Pricing::ExcessMultiplier.order(:amount).pluck(:amount).map { |amt| ["$#{amt}", amt] },
+                         200
+                       ),
+                       {},
+                       class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm h-11" %>
+          <p class="mt-1 text-sm text-gray-500">The amount you'll pay towards any claim</p>
+        </div>
+      </div>
+    </div>
+
+    <% 
+      travelers = @quote.travelers.presence || [@quote.travelers.build(is_lead: true)]
+      initial_count = travelers.size
+    %>
+    <div class="border-t border-gray-200 pt-6" data-controller="traveler" data-traveler-count-value="<%= initial_count %>" data-traveler-max-value="8">
+      <h2 class="text-lg font-medium text-gray-900 mb-4">Travelers</h2>
+      <p class="text-sm text-gray-500 mb-4">Add all travelers for this trip (maximum 8 travelers)</p>
+      
+      <div data-traveler-target="container" class="space-y-4">
+        <% travelers.each_with_index do |traveler, index| %>
+          <%= f.fields_for :travelers, traveler do |traveler_fields| %>
+            <%= render TravelerFieldsComponent.new(
+              form: traveler_fields,
+              traveler: traveler,
+              index: index,
+              is_lead: traveler.is_lead || index == 0
+            ) %>
+          <% end %>
+        <% end %>
+      </div>
+
+      <template data-traveler-target="template">
+        <%= f.fields_for :travelers, Traveler.new(is_lead: false), child_index: 'TEMPLATE_INDEX' do |traveler_fields| %>
+          <%= render TravelerFieldsComponent.new(
+            form: traveler_fields,
+            traveler: traveler_fields.object,
+            index: 0,
+            is_lead: false
+          ) %>
+        <% end %>
+      </template>
+
+      <button type="button" 
+              data-action="click->traveler#add"
+              data-traveler-target="addButton"
+              class="mt-4 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+        Add Another Traveler
+      </button>
+    </div>
+
+    <div class="border-t border-gray-200 pt-6">
+      <h2 class="text-lg font-medium text-gray-900 mb-4">Optional Coverage</h2>
+      
+      <div class="flex items-start mb-4">
+        <div class="flex items-center h-11">
+          <%= f.check_box :cruise_selected, class: "h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded" %>
+        </div>
+        <div class="ml-3">
+          <%= f.label :cruise_selected, "Add Cruise Coverage", class: "block text-sm font-medium text-gray-700" %>
+          <p class="text-sm text-gray-500">Include coverage for cruise activities</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-gray-200 pt-6" data-controller="snow-coverage">
+      <div class="flex items-start mb-4">
+        <div class="flex items-center h-11">
+          <input type="checkbox" 
+                 data-action="change->snow-coverage#toggle"
+                 data-snow-coverage-target="checkbox"
+                 class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
+        </div>
+        <div class="ml-3">
+          <label class="block text-sm font-medium text-gray-700">Add Snow/Ski Coverage</label>
+          <p class="text-sm text-gray-500">Include coverage for snow and ski activities during your trip</p>
+        </div>
+      </div>
+
+      <div data-snow-coverage-target="fields" class="hidden space-y-4 mt-4">
+        <p class="text-sm text-gray-500 mb-4">Specify the date range for your snow/ski activities</p>
+        
+        <div id="snow-coverages" class="space-y-4">
+          <%= f.fields_for :snow_coverages, @quote.snow_coverages.build do |snow_fields| %>
+            <div class="snow-coverage-fields grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-gray-50 rounded-md">
+              <div>
+                <%= snow_fields.label :start_date, "Snow Coverage Start", class: "block text-sm font-medium text-gray-700 mb-2" %>
+                <%= snow_fields.date_field :start_date, disabled: true, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm h-11" %>
+              </div>
+              <div>
+                <%= snow_fields.label :end_date, "Snow Coverage End", class: "block text-sm font-medium text-gray-700 mb-2" %>
+                <%= snow_fields.date_field :end_date, disabled: true, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm h-11" %>
+              </div>
+            </div>
+          <% end %>
+        </div>
+        
+        <button type="button" class="mt-4 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+          Add Another Period
+        </button>
+      </div>
+    </div>
+
+    <div class="flex justify-end pt-6 border-t border-gray-200">
+      <%= f.submit "Calculate Premium", class: "inline-flex justify-center py-3 px-8 border border-transparent shadow-sm text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 cursor-pointer" %>
+    </div>
+
+      <% end %>
+    </div>
+    
+    <!-- Right column: Preview panel (40% on desktop) -->
+    <div class="lg:col-span-2" role="complementary" aria-label="Premium preview">
+      <div class="lg:sticky lg:top-4">
+        <div class="bg-gray-50 border border-gray-200 rounded-lg shadow-sm p-6 min-h-[400px]">
+          <h2 class="text-xl font-semibold text-gray-900 mb-4">Premium Preview</h2>
+          
+          <%= turbo_frame_tag "premium-preview" do %>
+            <div class="text-center py-12">
+              <p class="text-gray-600">Fill out the form to see premium estimates</p>
+              <p class="text-sm text-gray-500 mt-2">Estimates will update as you complete the form</p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>

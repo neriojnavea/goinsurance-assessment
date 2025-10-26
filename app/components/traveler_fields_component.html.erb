@@ -1,0 +1,37 @@
+<div class="<%= container_classes %>" data-traveler-target="fieldset">
+  <h3 class="text-lg font-medium text-gray-900 mb-4"><%= heading_text %></h3>
+  
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <%= @form.label :name, class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= @form.text_field :name, required: true, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm h-11" %>
+    </div>
+
+    <div>
+      <%= @form.label :date_of_birth, "Date of Birth", class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= @form.date_field :date_of_birth, required: true, max: Date.today, class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm h-11" %>
+    </div>
+
+    <div>
+      <%= @form.label :email, class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= @form.email_field :email, required: true, type: "email", class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm h-11" %>
+    </div>
+
+    <div>
+      <%= @form.label :mobile, class: "block text-sm font-medium text-gray-700 mb-2" %>
+      <%= @form.telephone_field :mobile, required: true, pattern: "04[0-9]{8}", title: "Australian mobile number (e.g., 0412345678)", class: "block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm h-11" %>
+    </div>
+  </div>
+
+  <%= @form.hidden_field :is_lead, value: @is_lead %>
+
+  <% unless @is_lead %>
+    <div class="mt-4">
+      <button type="button" 
+              data-action="click->traveler#remove"
+              class="inline-flex items-center px-3 py-2 border border-red-300 shadow-sm text-sm font-medium rounded-md text-red-700 bg-white hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-red-500">
+        Remove Traveler
+      </button>
+    </div>
+  <% end %>
+</div>

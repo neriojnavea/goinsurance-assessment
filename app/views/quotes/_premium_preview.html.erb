@@ -1,0 +1,15 @@
+<%= turbo_frame_tag "premium-preview" do %>
+  <div class="space-y-4">
+    <%= render PremiumResultsComponent.new(
+      quote: quote,
+      basic_premium: basic_premium,
+      plus_premium: plus_premium,
+      elite_premium: elite_premium,
+      excess: excess
+    ) %>
+    
+    <div class="text-sm text-gray-500 text-center mt-4">
+      <p>These are estimates. Submit the form to create your quote.</p>
+    </div>
+  </div>
+<% end %>

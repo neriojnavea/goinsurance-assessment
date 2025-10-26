@@ -1,0 +1,10 @@
+<% if @errors.any? %>
+  <div class="mt-1">
+    <% @errors.each do |error| %>
+      <p class="text-sm text-red-600 flex items-start">
+        <span class="mr-1">⚠</span>
+        <span><%= error %></span>
+      </p>
+    <% end %>
+  </div>
+<% end %>

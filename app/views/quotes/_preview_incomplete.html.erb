@@ -1,0 +1,47 @@
+<%= turbo_frame_tag "premium-preview" do %>
+  <div class="py-8">
+    <h3 class="text-sm font-medium text-gray-900 mb-3">Complete the following to see estimates:</h3>
+    <ul class="space-y-2">
+      <% if quote.trip_type.blank? %>
+        <li class="flex items-center text-sm text-gray-600">
+          <svg class="h-5 w-5 text-gray-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          </svg>
+          Select trip type
+        </li>
+      <% end %>
+      <% if quote.start_date.blank? %>
+        <li class="flex items-center text-sm text-gray-600">
+          <svg class="h-5 w-5 text-gray-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          </svg>
+          Enter start date
+        </li>
+      <% end %>
+      <% if quote.end_date.blank? && quote.trip_type != Quote::ANNUAL_MULTI_TRIP %>
+        <li class="flex items-center text-sm text-gray-600">
+          <svg class="h-5 w-5 text-gray-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          </svg>
+          Enter end date
+        </li>
+      <% end %>
+      <% if quote.destinations.empty? %>
+        <li class="flex items-center text-sm text-gray-600">
+          <svg class="h-5 w-5 text-gray-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          </svg>
+          Select at least one destination
+        </li>
+      <% end %>
+      <% if quote.travelers.none? { |t| t.name.present? && t.date_of_birth.present? } %>
+        <li class="flex items-center text-sm text-gray-600">
+          <svg class="h-5 w-5 text-gray-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <circle cx="12" cy="12" r="10" stroke-width="2"/>
+          </svg>
+          Add at least one traveler with name and date of birth
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
