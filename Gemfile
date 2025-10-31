@@ -19,7 +19,7 @@ gem "jbuilder"
 # Use Tailwind CSS [https://github.com/rails/tailwindcss-rails]
 gem "tailwindcss-rails"
 # Use ViewComponent for reusable UI components
-gem "view_component", "~> 3.0"
+gem "view_component", "~> 4.1"
 
 # Money gem for currency handling
 gem "money-rails", "~> 1.15"
