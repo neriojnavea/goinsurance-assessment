@@ -65,7 +65,7 @@ group :development, :test do
 
   # RuboCop extensions for Rails and RSpec
   gem "rubocop-rails", "~> 2.0", require: false
-  gem "rubocop-rspec", "~> 2.0", require: false
+  gem "rubocop-rspec", "~> 3.7", require: false
 end
 
 group :development do
